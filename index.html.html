@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday My Love</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merienda:wght@700&family=Dancing+Script&display=swap');
+
+:root {
+  --lav1: #e6d6f2;
+  --lav2: #c7a7e0;
+  --gold: #d8b48a;
+  --deep: #8B0000;
+  --text: #2f1b2e;
+}
+
+body {
+  margin: 0;
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  background: linear-gradient(180deg, #C00645, #E1848C, #D05D65, #D8B48A);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Landing Page */
+.landing {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+.card-landing {
+  background: linear-gradient(135deg, #D9AEB1, #EAA8AC);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 46px;
+  color: #B45D6B;
+}
+.open-btn {
+  background: var(--deep);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.open-btn:hover {
+  background: var(--gold);
+}
+
+/* Hero Section */
+.hero {
+  height: 75vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.hero .overlay {
+  z-index: 2;
+  padding: 20px;
+}
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 64px;
+  margin: 10px 0;
+  background: linear-gradient(to right, #ffffff, #d4af37);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  font-weight: 500;
+  color: #d4af37;
+}
+
+/* Floating hearts */
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 16px;
+  background: var(--deep);
+  transform: rotate(45deg);
+  border-radius: 3px;
+  opacity: 0;
+  animation: float 6s linear infinite;
+}
+.heart:before, .heart:after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--deep);
+}
+.heart:before { top: -9px; left: 0; }
+.heart:after { left: 9px; top: 0; }
+@keyframes float {
+  0% {transform: translateY(0) scale(0.6) rotate(45deg); opacity: 0;}
+  10% {opacity: 1;}
+  50% {opacity: 1;}
+  100% {transform: translateY(-520px) scale(1.05) rotate(45deg); opacity: 0;}
+}
+
+/* Sections */
+.container {
+  max-width: 1100px;
+  margin: -60px auto 0 auto;
+  padding: 0 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  background: #0000;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+/* Headings */
+.card h3 {
+  font-family: 'Merienda', cursive;
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--deep);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+}
+
+/* Paragraphs */
+.card p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 28px;
+  line-height: 1.7;
+  color: #3d2b3d;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--text);
+  background: #faf5ff;
+  font-size: 28px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+.gallery img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: auto;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+}
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* Balloons */
+.balloons {
+  position: fixed;
+  bottom: -150px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
+}
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  width: 50px;
+  height: 70px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 30% 30%, #ffb6c1, #ff69b4);
+  opacity: 0.9;
+  animation: rise 10s linear infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  100% { transform: translateY(-120vh) scale(1.1); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Audio -->
+<audio id="landingMusic" src="music/parwarish.mp3" preload="auto" loop></audio>
+
+<section class="hero">
+  <div class="overlay">
+    <h1>Happy Birthday My Love</h1>
+    <p>Every beat of my heart wishes you the best day ever 💕</p>
+  </div>
+  <div class="hearts"></div>
+  <div class="balloons"></div>
+</section>
+
+<!-- Landing Page -->
+<div class="landing" id="landing">
+  <div class="card-landing">
+    <div class="logo">A Surprise for You 💝</div>
+    <p>Click below to open your birthday surprise 🎁</p>
+    <button class="open-btn" id="openBtn">Open Surprise</button>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="container">
+  <div class="card">
+    <h3>Memories & Moments</h3>
+    <p>Here are some of our unforgettable memories together 💜</p>
+    <div id="gallery" class="gallery"></div>
+  </div>
+
+  <div class="card">
+    <h3>My Wish for You</h3>
+    <p>"Happy Birthday, my love! 💖
+On this special day, I wish uh endless smiles, uncountable hugs, nd all the happiness ur heart can hold.
+May ur life be filled with love, laughter, nd magical moments.
+Uh re my sunshine, my happiness, nd my everything.
+Thank uh for being the most amazing part of my life.
+Here’s to more memories, more adventures, nd more love together.
+I love uh today, tomorrow, nd forever. 💕"May ur day be filled with endless smiles, nd every happiness ur heart desires. Happy Birthday cutiee!</p>
+  </div>
+</div>
+
+<footer>Made with your love ❤️ just for you</footer>
+
+<script>
+const landing = document.getElementById('landing');
+const landingMusic = document.getElementById('landingMusic');
+const balloonsContainer = document.querySelector('.balloons');
+const heartsContainer = document.querySelector('.hearts');
+
+document.getElementById('openBtn').addEventListener('click', () => {
+  landing.style.display = 'none';
+
+  // Play song on button click
+  landingMusic.volume = 0.3;
+  landingMusic.play().catch(e => console.log("Audio play failed:", e));
+
+  // Start animations
+  createBalloons();
+  createHearts();
+});
+
+function createHearts() {
+  for(let i=0; i<15; i++) {
+    const h = document.createElement('div');
+    h.className='heart';
+    h.style.left = Math.random()*100+'%';
+    h.style.bottom = Math.random()*40+'px';
+    h.style.animationDuration = 4 + Math.random()*5 + 's';
+    heartsContainer.appendChild(h);
+  }
+}
+
+function createBalloons() {
+  for(let i=0; i<15; i++) {
+    const b = document.createElement('div');
+    b.className='balloon';
+    b.style.left = Math.random()*100+'%';
+    b.style.background = `radial-gradient(circle at 30% 30%, hsl(${Math.random()*360},80%,80%), hsl(${Math.random()*360},70%,60%))`;
+    b.style.animationDuration = 6 + Math.random()*5 + 's';
+    balloonsContainer.appendChild(b);
+  }
+}
+
+const gallery = document.getElementById('gallery');
+const imageFiles = ['pic1.jpeg','pic2.jpeg','pic3.jpeg','pic4.jpeg','pic5.jpeg','pic6.jpeg','pic7.jpeg','pic8.jpeg'];
+
+window.addEventListener('load', () => {
+  imageFiles.forEach(name => {
+    const img = document.createElement('img');
+    img.src = `images/${name}`;
+    img.alt = name;
+    img.onerror = function(){ this.src='images/placeholder.png'; }
+    gallery.appendChild(img);
+  });
+});
+</script>
+
+</body>
+</html>
